@@ -1,0 +1,14 @@
+node_modules/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# E2E / CDP artifacts
+e2e-profile/
+e2e-test.md
+clipper-ext/
+
+# Editor
+.vscode/
+.idea/
