@@ -115,7 +115,7 @@
     }
   }
 
-  // Synced with google-ai-obsidian-prep.user.js (texToPlainText).
+  // Synced with google-ai-latex-2-obsidian-md.user.js (texToPlainText).
   // Annotation text must read like the rendered formula, not escaped TeX:
   // contexts that flatten to plain text (headings via Defuddle) leak it.
   function texToPlainText(tex) {
@@ -171,7 +171,7 @@
     return wrapper;
   }
 
-  // Synced with google-ai-obsidian-prep.user.js (promoteAriaHeadings).
+  // Synced with google-ai-latex-2-obsidian-md.user.js (promoteAriaHeadings).
   // Google AI mode titles are <div role="heading" aria-level="N">; Turndown
   // only converts real h1-h6, so move the title's inline content into an <hN>
   // nested inside the div.
@@ -196,7 +196,7 @@
     return promoted;
   }
 
-  // Synced with google-ai-obsidian-prep.user.js (labelEmptyExternalLinks).
+  // Synced with google-ai-latex-2-obsidian-md.user.js (labelEmptyExternalLinks).
   // Citation chips / source-card overlays are <a href> with aria-label but no
   // content; clippers drop empty anchors, so inject a text label.
   function labelEmptyExternalLinks() {
@@ -349,7 +349,7 @@
     if (report.samples.length < 20) report.samples.push(tex);
   }
 
-  // Synced with google-ai-obsidian-prep.user.js (protectDiagramIndent).
+  // Synced with google-ai-latex-2-obsidian-md.user.js (protectDiagramIndent).
   // The clipper's code-block standardizer dedents by COMMON indent then hard-
   // trims leading whitespace, misaligning ASCII diagrams whose first line is
   // indented more than the minimum. U+2800 (braille blank) is non-whitespace

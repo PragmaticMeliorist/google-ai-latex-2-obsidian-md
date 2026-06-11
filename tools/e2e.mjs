@@ -17,7 +17,7 @@ const SEARCH_URL =
 const OUT_FILE =
   process.env.GAIPREP_OUT_FILE || join(__dirname, "..", "out", "e2e-test.md");
 
-const PREPROCESS = join(__dirname, "..", "google-ai-obsidian-prep.console.js");
+const PREPROCESS = join(__dirname, "..", "google-ai-latex-2-obsidian-md.console.js");
 const EXTRACT = join(__dirname, "markdown-extract.js");
 
 const CHROME =

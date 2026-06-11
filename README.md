@@ -1,12 +1,22 @@
-# Google AI Search → Obsidian Clip Prep
+# Google AI LaTeX → Obsidian MD
 
-A Tampermonkey userscript that adds a **Clip Prep** toggle to Google Search **AI Mode** (`udm=50`). Turn it **ON** before clipping with the [Obsidian Web Clipper](https://obsidian.md/clipper) to translate Google's proprietary DOM into standard HTML — lossless LaTeX, real headings, labeled source links, and aligned ASCII diagrams. Turn it **OFF** to fully restore the original page.
+A Tampermonkey userscript that gets **lossless LaTeX** from Google Search **AI Mode** (`udm=50`) into Obsidian Markdown via the [Obsidian Web Clipper](https://obsidian.md/clipper). Toggle **clip mode ON** to rewrite Google's proprietary DOM into standard HTML the clipper understands — formulas as `data-latex` math, real headings, labeled source links, and aligned ASCII diagrams. Toggle **OFF** to fully restore the original page.
 
-## The problem / the fix
+## Why this exists
 
-Google AI Mode renders answers with non-semantic DOM: formulas as SVG glyphs and speech-text carriers, section titles as `<div role="heading">` (not real `h1`–`h6`), citation chips as empty `<a href>` anchors, and ASCII art in `<pre>` blocks that lose alignment when clipped. The Obsidian Web Clipper (Defuddle + Turndown + MathML handling) only understands **standard HTML**.
+Google AI Mode renders math as proprietary widgets: SVG glyph layers, hidden MathML, speech-text carriers, and `data-xpm-latex` attributes buried in obfuscated markup. Clipping those answers with the Obsidian Web Clipper produced broken output — duplicated TeX with double backslashes, GIF/SVG junk, speech strings like `$bold cap P$`, empty `$$` blocks, and formulas that vanished entirely.
 
-**Clip Prep** is a reversible shim: a floating toggle rewrites the page in place, you clip, then toggle OFF to put Google back exactly as it was.
+This script was built iteratively against the clipper's actual sanitization pipeline: Defuddle content extraction, Readability empty-node pruning, Turndown HTML→Markdown rules, and the clipper's `data-latex` / MathML handling. Each version targeted a specific failure mode until LaTeX survived losslessly into Obsidian's MathJax engine.
+
+Later releases extended the same reversible shim to non-math clip defects Google introduces:
+
+- **Heading hierarchy** — section titles are `<div role="heading" aria-level="N">`, not real `h1`–`h6`; Turndown ignores ARIA and clips them as plain paragraphs.
+- **Source links** — citation chips are empty `<a href>` anchors with only `aria-label`; the clipper drops empty links.
+- **Standalone block math** — centered equations on their own line need `display="block"` to export as `$$…$$`, not inline `$…$`.
+- **Unicode math in headings** — Defuddle flattens heading content to plain text, so body TeX rules never fire there; annotations use Unicode glyphs instead of leaking raw `\\Lambda`.
+- **ASCII diagram indent** — the clipper's code-block standardizer hard-trims leading whitespace, destroying box-drawing alignment in `<pre>` blocks.
+
+**Target output:** Obsidian Markdown + MathJax via the Obsidian Web Clipper. Other clippers or math engines may need different DOM contracts or tweaks.
 
 ## Requirements
 
@@ -18,7 +28,7 @@ Google AI Mode renders answers with non-semantic DOM: formulas as SVG glyphs and
 
 1. Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) from the Chrome Web Store.
 2. Open Tampermonkey → **Dashboard** → **Utilities** → **Import from file**, or create a new script.
-3. Paste or import [`google-ai-obsidian-prep.user.js`](google-ai-obsidian-prep.user.js) from this repo (or the raw GitHub URL once published).
+3. Paste or import [`google-ai-latex-2-obsidian-md.user.js`](google-ai-latex-2-obsidian-md.user.js) from this repo (or the raw GitHub URL once published).
 4. Save and ensure the script is **Enabled**.
 5. Confirm the `@match` rules include `https://www.google.com/search*` and `https://google.com/search*`.
 
@@ -26,7 +36,7 @@ Google AI Mode renders answers with non-semantic DOM: formulas as SVG glyphs and
 
 1. Open Google Search in **AI Mode** (URL contains `udm=50`, or use the AI overview UI).
 2. Wait for the answer to finish loading (math widgets appear).
-3. Click **Clip mode: OFF → ON** on the floating **Clip Prep** panel (bottom-left), or press **Alt+Shift+M**.
+3. Click **Clip mode: OFF → ON** on the floating **AI LaTeX → Obsidian** panel (bottom-left), or press **Alt+Shift+M**.
 4. Read the toast (bottom-right): it reports how many formulas, headings, and links were prepared, e.g. `Clip mode ON (42 math, 3 headings, 5 links). Clip now, then toggle OFF.`
 5. Run **Obsidian Web Clipper** (`Alt+Shift+O` quick clip or `Ctrl+Shift+O`).
 6. Click **Clip mode: ON → OFF** to restore Google's normal rendering.
@@ -37,11 +47,11 @@ Google AI Mode renders answers with non-semantic DOM: formulas as SVG glyphs and
 
 ### Manual fallback (one tab)
 
-Paste [`google-ai-obsidian-prep.console.js`](google-ai-obsidian-prep.console.js) into DevTools Console on the search tab, then clip immediately. No toggle/restore UI — changes are not automatically reversible.
+Paste [`google-ai-latex-2-obsidian-md.console.js`](google-ai-latex-2-obsidian-md.console.js) into DevTools Console on the search tab, then clip immediately. No toggle/restore UI — changes are not automatically reversible.
 
 ## What it transforms
 
-The clipper stack (Defuddle, Turndown, `mathml-to-latex`) only handles standard constructs. Clip Prep translates Google's proprietary DOM into what the clipper already expects.
+The clipper stack (Defuddle, Turndown, `mathml-to-latex`) only handles standard constructs. Clip mode translates Google's proprietary DOM into what the clipper already expects.
 
 | Google AI mode construct | What the clipper does with it raw | Clip-mode translation | Markdown result |
 |---|---|---|---|
@@ -59,9 +69,9 @@ Layout differences in Obsidian (loose list spacing, etc.) are rendering choices,
 
 > Placeholder paths — add images per [`docs/screenshots/CAPTURE-LIST.md`](docs/screenshots/CAPTURE-LIST.md).
 
-![Google AI Mode with Clip Prep panel visible, toggle OFF](docs/screenshots/clip-prep-button-off.png)
+![Google AI Mode with AI LaTeX → Obsidian panel visible, toggle OFF](docs/screenshots/clip-prep-button-off.png)
 
-![Clip Prep toggled ON with toast showing math/heading/link counts](docs/screenshots/clip-prep-button-on.png)
+![Clip mode toggled ON with toast showing math/heading/link counts](docs/screenshots/clip-prep-button-on.png)
 
 ![Obsidian Web Clipper popup over a prepped Google AI answer](docs/screenshots/obsidian-clipper-popup.png)
 
@@ -82,7 +92,7 @@ Maintenance and regression helpers. **Always use an isolated Chrome profile** �
 ### Running E2E (PowerShell)
 
 ```powershell
-cd path\to\google-ai-obsidian-prep
+cd path\to\google-ai-latex-2-obsidian-md
 node tools/e2e.mjs
 ```
 

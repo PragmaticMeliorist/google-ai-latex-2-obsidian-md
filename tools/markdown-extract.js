@@ -1,4 +1,4 @@
-// Runs inside the Google Search page after google-ai-obsidian-prep.console.js.
+// Runs inside the Google Search page after google-ai-latex-2-obsidian-md.console.js.
 // Produces Obsidian-friendly markdown from the visible AI / answer region.
 (() => {
 

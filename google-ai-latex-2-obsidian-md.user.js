@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         Google AI Search → Obsidian Clip Prep
-// @namespace    https://github.com/google-ai-obsidian-prep
+// @name         Google AI LaTeX → Obsidian MD
+// @namespace    https://github.com/google-ai-latex-2-obsidian-md
 // @version      1.10.0
-// @description  Google AI math for Obsidian Web Clipper. Swap-in MathML (selection-safe); real headings from aria-level; labels for empty citation links; diagram indent + standalone block math fixes.
-// @author       google-ai-obsidian-prep contributors
+// @description  Lossless LaTeX from Google AI Mode for Obsidian Web Clipper. Swap-in MathML (selection-safe); real headings from aria-level; labels for empty citation links; diagram indent + standalone block math fixes.
+// @author       google-ai-latex-2-obsidian-md contributors
 // @match        https://www.google.com/search*
 // @match        https://google.com/search*
 // @run-at       document-idle
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  const LOG_PREFIX = "[Google AI Clip Prep]";
+  const LOG_PREFIX = "[AI LaTeX → Obsidian]";
   const STORAGE_AUTO = "gaiprep_auto";
   const HOTKEY_TOGGLE = { alt: true, shift: true, code: "KeyM" };
   const DEBOUNCE_MS = 400;
@@ -419,7 +419,7 @@
     const panel = document.createElement("div");
     panel.id = "gaiprep-panel";
     panel.innerHTML = `
-      <div class="gaiprep-panel-title">Clip Prep</div>
+      <div class="gaiprep-panel-title">AI LaTeX → Obsidian</div>
       <button type="button" id="gaiprep-btn-toggle">Clip mode: OFF (click to prepare)</button>
       <button type="button" id="gaiprep-btn-auto">Auto: OFF (recommended)</button>
     `;
@@ -594,7 +594,7 @@
   }
 
   /**
-   * Core preprocessor (synced with google-ai-obsidian-prep.console.js).
+   * Core preprocessor (synced with google-ai-latex-2-obsidian-md.console.js).
    * Maintenance: if Google changes DOM, inspect data-xpm-latex / data-xpm-copy-root
    * and extend the .dteT0b / .mTEjhd widget chain in this function.
    */
