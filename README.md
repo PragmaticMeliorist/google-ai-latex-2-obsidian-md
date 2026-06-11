@@ -2,7 +2,7 @@
 
 Lossless LaTeX from Google Search **AI Mode** (`udm=50`) into Obsidian Markdown via the [Obsidian Web Clipper](https://obsidian.md/clipper).
 
-![Side-by-side with clip mode ON — lossless LaTeX in Obsidian](docs/screenshots/side-by-side-clip-on.png)
+![Side-by-side: Google AI Mode answer and the clipped Obsidian note](docs/screenshots/side-by-side-clip-off.png)
 
 Toggle **clip mode ON** to rewrite Google's proprietary DOM into standard HTML the clipper understands — formulas as `data-latex` math, real headings, labeled source links, and aligned ASCII diagrams. Toggle **OFF** to fully restore the original page.
 
@@ -50,11 +50,11 @@ Toggle **clip mode ON** to rewrite Google's proprietary DOM into standard HTML t
 
 Clipping **without** clip-mode prep breaks LaTeX — duplicated backslashes, speech-text garbage, empty math blocks:
 
-![Side-by-side with clip mode OFF — broken clip output in Obsidian](docs/screenshots/side-by-side-clip-off.png)
+![Side-by-side with clip mode OFF](docs/screenshots/side-by-side-clip-off.png)
 
 With **clip mode ON**, the same answer clips into clean `$…$` and `$$…$$` that MathJax renders correctly:
 
-![Side-by-side with clip mode ON — lossless LaTeX in Obsidian](docs/screenshots/side-by-side-clip-on.png)
+![Side-by-side with clip mode ON](docs/screenshots/side-by-side-clip-on.png)
 
 ### Source page
 
@@ -108,8 +108,7 @@ This script was built iteratively against the clipper's sanitization pipeline (D
 
 **Target output:** Obsidian Markdown + MathJax via the Obsidian Web Clipper. Other clippers or math engines may need different DOM contracts.
 
-<details>
-<summary>Dev tools (<code>tools/</code>)</summary>
+### Dev tools (`tools/`)
 
 Maintenance and regression helpers. **Always use an isolated Chrome profile** — never your daily profile or CDP port `9222`.
 
@@ -142,8 +141,6 @@ node tools/dom-probe.mjs
 ```
 
 Prints JSON to stdout: ARIA headings, citation anchors, GIF carriers, diagram `<pre>` blocks. Use when Google changes DOM and you need new selectors.
-
-</details>
 
 ## Maintenance caveat
 
