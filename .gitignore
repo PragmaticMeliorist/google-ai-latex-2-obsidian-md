@@ -1,13 +1,35 @@
+# Dependencies
 node_modules/
+
+# Build / test output
 out/
+
+# Logs
 *.log
+
+# Secrets
+.env
+.env.*
+
+# OS junk
 .DS_Store
 Thumbs.db
-# E2E / CDP artifacts
+desktop.ini
+
+# Obsidian vault noise (when repo root is opened in Obsidian)
+.obsidian/
+/Pasted image*.png
+
+# E2E / CDP local artifacts
 e2e-profile/
 e2e-test.md
 clipper-ext/
 
-# Editor
+# Session / agent / crash artifacts
+docs/crash-artifacts/
+agent-transcripts/
+*.jsonl
+
+# Editor (local IDE)
 .vscode/
 .idea/
