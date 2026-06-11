@@ -1,13 +1,19 @@
 # Screenshot capture list
 
-Take these screenshots and save them under `docs/screenshots/` with the exact filenames below. They match the placeholders in `README.md`.
+All README screenshots are checked in under this folder. Regenerate when Google AI Mode DOM, the Obsidian Web Clipper UI, or Tampermonkey changes enough that the docs look stale.
 
-1. **`clip-prep-button-off.png`** — Google AI Mode answer page (`udm=50` in URL) with a math-heavy response loaded. The floating **AI LaTeX → Obsidian** panel is visible in the bottom-left; **Clip mode: OFF** state. No toast overlay.
+| File | What to capture |
+|------|-----------------|
+| `side-by-side-clip-off.png` | Split view: Google AI answer vs Obsidian note after clipping **with clip mode OFF** (broken LaTeX — the before case) |
+| `side-by-side-clip-on.png` | Same layout **with clip mode ON** (lossless LaTeX — the success case; also used as README hero) |
+| `google-ai-mode-latex.png` | Math-heavy Google AI Mode answer in the default view (`udm=50`) |
+| `clip-mode-off-1.png` | Full page with **AI LaTeX → Obsidian** panel visible, **Clip mode: OFF** |
+| `clip-mode-off-2.png` | Close-up of toggle in OFF state |
+| `clip-mode-on-1.png` | Full page after **Clip mode: ON** with toast showing counts |
+| `clip-mode-on-2.png` | Close-up of toggle ON and toast |
+| `obsidian-clipper-popup.png` | Obsidian Web Clipper popup over a prepped page (clip mode still ON) |
+| `tampermonkey-popup.png` | Tampermonkey extension popup in the browser toolbar |
+| `tampermonkey-import-from-file.png` | Tampermonkey **Utilities** tab with **Import from file** highlighted |
+| `tampermonkey-installed.png` | Tampermonkey dashboard listing **Google AI LaTeX → Obsidian MD** enabled |
 
-2. **`clip-prep-button-on.png`** — Same page after clicking **Clip mode: OFF → ON**. Toast visible (bottom-right) showing counts (e.g. "Clip mode ON (42 math, 3 headings, 5 links)"). Toggle button shows **ON (click to restore)**.
-
-3. **`obsidian-clipper-popup.png`** — Obsidian Web Clipper extension popup open over the prepped page (clip mode still ON). Show the clip target selection or save dialog.
-
-4. **`obsidian-note-latex.png`** — Side-by-side or split view: clipped note open in Obsidian with rendered LaTeX (`$\mathbf{P}$`, `$$…$$`) beside a browser tab showing the original Google AI answer (clip mode can be OFF for readable Google rendering in the browser half).
-
-5. **`tampermonkey-installed.png`** — Tampermonkey dashboard listing **Google AI LaTeX → Obsidian MD** as installed and **Enabled**, with `google.com/search` in the match scope.
+**Status:** complete (2026-06-10).

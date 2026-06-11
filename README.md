@@ -2,6 +2,8 @@
 
 A Tampermonkey userscript that gets **lossless LaTeX** from Google Search **AI Mode** (`udm=50`) into Obsidian Markdown via the [Obsidian Web Clipper](https://obsidian.md/clipper). Toggle **clip mode ON** to rewrite Google's proprietary DOM into standard HTML the clipper understands — formulas as `data-latex` math, real headings, labeled source links, and aligned ASCII diagrams. Toggle **OFF** to fully restore the original page.
 
+![Side-by-side: Google AI answer clipped with clip mode ON — lossless LaTeX rendered in Obsidian](docs/screenshots/side-by-side-clip-on.png)
+
 ## Why this exists
 
 Google AI Mode renders math as proprietary widgets: SVG glyph layers, hidden MathML, speech-text carriers, and `data-xpm-latex` attributes buried in obfuscated markup. Clipping those answers with the Obsidian Web Clipper produced broken output — duplicated TeX with double backslashes, GIF/SVG junk, speech strings like `$bold cap P$`, empty `$$` blocks, and formulas that vanished entirely.
@@ -27,9 +29,18 @@ Later releases extended the same reversible shim to non-math clip defects Google
 ## Installation (Tampermonkey)
 
 1. Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) from the Chrome Web Store.
+
+   ![Tampermonkey browser extension popup](docs/screenshots/tampermonkey-popup.png)
+
 2. Open Tampermonkey → **Dashboard** → **Utilities** → **Import from file**, or create a new script.
+
+   ![Tampermonkey Utilities tab — Import from file](docs/screenshots/tampermonkey-import-from-file.png)
+
 3. Paste or import [`google-ai-latex-2-obsidian-md.user.js`](google-ai-latex-2-obsidian-md.user.js) from this repo (or the raw GitHub URL once published).
 4. Save and ensure the script is **Enabled**.
+
+   ![Tampermonkey dashboard with Google AI LaTeX → Obsidian MD installed and enabled](docs/screenshots/tampermonkey-installed.png)
+
 5. Confirm the `@match` rules include `https://www.google.com/search*` and `https://google.com/search*`.
 
 ## Usage
@@ -67,17 +78,43 @@ Layout differences in Obsidian (loose list spacing, etc.) are rendering choices,
 
 ## Screenshots
 
-> Placeholder paths — add images per [`docs/screenshots/CAPTURE-LIST.md`](docs/screenshots/CAPTURE-LIST.md).
+### Before and after
 
-![Google AI Mode with AI LaTeX → Obsidian panel visible, toggle OFF](docs/screenshots/clip-prep-button-off.png)
+Clipping Google AI Mode **without** clip-mode prep breaks LaTeX — duplicated backslashes, speech-text garbage, and empty math blocks:
 
-![Clip mode toggled ON with toast showing math/heading/link counts](docs/screenshots/clip-prep-button-on.png)
+![Side-by-side with clip mode OFF — broken clip output in Obsidian](docs/screenshots/side-by-side-clip-off.png)
+
+With **clip mode ON**, the same answer clips into clean `$…$` and `$$…$$` that MathJax renders correctly:
+
+![Side-by-side with clip mode ON — lossless LaTeX in Obsidian](docs/screenshots/side-by-side-clip-on.png)
+
+### Source page
+
+Google AI Mode renders math as proprietary widgets. This is a typical answer before clipping:
+
+![Google AI Mode answer with LaTeX formulas in the default view](docs/screenshots/google-ai-mode-latex.png)
+
+### Clip mode toggle
+
+**OFF** — the floating **AI LaTeX → Obsidian** panel leaves Google's native rendering intact:
+
+![Clip mode OFF — full answer page with toggle panel](docs/screenshots/clip-mode-off-1.png)
+
+![Clip mode OFF — close-up of toggle button state](docs/screenshots/clip-mode-off-2.png)
+
+**ON** — the DOM is rewritten for the clipper; the toast reports formula, heading, and link counts:
+
+![Clip mode ON — full answer page after preprocessing](docs/screenshots/clip-mode-on-1.png)
+
+![Clip mode ON — close-up of toggle and toast](docs/screenshots/clip-mode-on-2.png)
+
+### Obsidian Web Clipper
+
+Run the clipper while clip mode stays **ON**:
 
 ![Obsidian Web Clipper popup over a prepped Google AI answer](docs/screenshots/obsidian-clipper-popup.png)
 
-![Clipped Obsidian note with rendered LaTeX beside the Google original](docs/screenshots/obsidian-note-latex.png)
-
-![Tampermonkey dashboard showing the script installed and enabled](docs/screenshots/tampermonkey-installed.png)
+See [`docs/screenshots/CAPTURE-LIST.md`](docs/screenshots/CAPTURE-LIST.md) to regenerate these images if the UI drifts.
 
 ## Dev tools (`tools/`)
 
